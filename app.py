@@ -3,7 +3,7 @@ from database import get_connection
 
 app = Flask(__name__)
 
-# LOGIN
+# LOGIN funcional
 @app.route("/", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
