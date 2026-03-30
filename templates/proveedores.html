@@ -1,0 +1,57 @@
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+
+<div class="sidebar">
+  <div class="logo">WAYNE CO</div>
+
+  <div class="menu">
+    <a href="/productos">📦 Productos</a>
+    <a href="/proveedores">🏢 Proveedores</a>
+  </div>
+
+  <div class="logout-container">
+    <a href="/logout" class="logout">🚪 Salir</a>
+  </div>
+</div>
+
+<div class="main">
+
+  <h1>Proveedores</h1>
+
+  <div class="grid">
+
+    <!-- FORM -->
+    <div class="card">
+      <h2>Agregar Proveedor</h2>
+
+      <form method="POST" action="/agregar_proveedor">
+        <input name="nombre" placeholder="Nombre">
+        <input name="contacto" placeholder="Contacto">
+        <button>Guardar</button>
+      </form>
+    </div>
+
+    <!-- LISTA -->
+    <div class="card">
+      <h2>Lista de Proveedores</h2>
+
+      {% for p in proveedores %}
+      <div class="producto">
+        <div>
+          <strong>{{p[1]}}</strong><br>
+          {{p[2]}}
+        </div>
+
+        <div>
+          <a class="delete" href="/eliminar_proveedor/{{p[0]}}">Eliminar</a>
+          <a style="background:#22c55e; padding:8px; border-radius:8px; text-decoration:none; color:white;"
+             href="/editar_proveedor/{{p[0]}}">Editar</a>
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+
+  </div>
+
+</div>

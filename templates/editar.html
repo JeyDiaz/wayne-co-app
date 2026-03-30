@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<div class="edit-container">
+
+  <div class="card edit-card">
+    <h2 style="text-align:center;">✏️ Editar Producto</h2>
+
+    <form method="POST">
+      <input name="nombre" value="{{producto[1]}}" placeholder="Nombre">
+      <input name="descripcion" value="{{producto[2]}}" placeholder="Descripción">
+      <input name="precio" value="{{producto[3]}}" placeholder="Precio">
+      <button>Actualizar</button>
+    </form>
+
+    <a href="/productos" class="back">⬅ Volver</a>
+
+  </div>
+
+</div>
